@@ -24,7 +24,7 @@
       throw new ApiError(400, "All fields are required")
    }
 
-  const existedUser = User.findOne({
+  const existedUser = await User.findOne({
     $or: [{ username }, { email }]
   })
 
@@ -35,12 +35,18 @@
   const avatarLocalPath = req.files?.avatar[0]?.path
   const coverImageLocalPath = req.files?.coverImage[0]?.path;
 
+  console.log("req.files:", req.files);
+  console.log("req.body:", req.body);
+
+  console.log("Avatar path:", avatarLocalPath );
+  console.log("Cover image path:", coverImageLocalPath)
+
   if(!avatarLocalPath){
     throw new ApiError(400, "Avatar file is required")
   }
 
   const avatar = await uploadOnCloudinary(avatarLocalPath)
-  const coverImage =  await uploadOnCloudinary(coverImageLocalPath)
+  const coverImage = await uploadOnCloudinary(coverImageLocalPath)
 
   if(!avatar){
     throw new ApiError(400, "Avatar file is required")
